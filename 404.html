@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>404 - Page Not Found | PharmaCare</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    /* 404 SPECIFIC STYLES */
+
+    .error-container {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #020817 0%, #0d2422 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    /* ANIMATED BACKGROUND ELEMENTS */
+    .error-bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(24, 194, 181, 0.15), transparent 70%);
+      filter: blur(80px);
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      top: -100px;
+      right: -100px;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      bottom: -50px;
+      left: -50px;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(30px, 30px); }
+    }
+
+    /* ERROR CONTENT */
+    .error-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 600px;
+      padding: 40px;
+    }
+
+    /* ERROR CODE */
+    .error-code {
+      font-size: clamp(6rem, 15vw, 12rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #1be7d7, #18c2b5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      text-shadow: 0 0 60px rgba(27, 231, 215, 0.3);
+      letter-spacing: -3px;
+      animation: pulse-text 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-text {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    /* ERROR TITLE */
+    .error-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    /* ERROR DESCRIPTION */
+    .error-description {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.8;
+      margin-bottom: 40px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ERROR ICON */
+    .error-icon {
+      font-size: 80px;
+      color: #1be7d7;
+      margin-bottom: 30px;
+      text-shadow: 0 0 30px rgba(27, 231, 215, 0.4);
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* ERROR BUTTONS */
+    .error-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 50px;
+    }
+
+    .error-btn {
+      padding: 16px 36px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      transition: 0.4s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid transparent;
+    }
+
+    .error-btn-primary {
+      background: linear-gradient(135deg, #18c2b5, #0d8f86);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(24, 194, 181, 0.35);
+    }
+
+    .error-btn-primary:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(24, 194, 181, 0.5);
+    }
+
+    .error-btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #1be7d7;
+      border-color: rgba(27, 231, 215, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .error-btn-secondary:hover {
+      background: rgba(27, 231, 215, 0.1);
+      border-color: rgba(27, 231, 215, 0.6);
+      transform: translateY(-5px);
+    }
+
+    /* =========================================
+       HAMBURGER MENU BUTTON
+    ========================================= */
+
+    .menu-btn {
+      display: none;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #18c2b5, #0d8f86);
+      color: #fff;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      border: none;
+      transition: 0.4s ease;
+      box-shadow: 0 8px 20px rgba(24, 194, 181, 0.3);
+    }
+
+    .menu-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 12px 30px rgba(24, 194, 181, 0.45);
+    }
+
+    .menu-btn i {
+      transition: transform 0.4s ease;
+    }
+
+    .menu-btn.active i {
+      transform: rotate(90deg);
+    }
+
+    /* NAVBAR ANIMATION */
+    .navbar {
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .navbar.active {
+      animation: slideInNav 0.4s ease-out forwards;
+    }
+
+    /* GLITCH EFFECT */
+    .glitch {
+      position: relative;
+      color: rgba(27, 231, 215, 0.8);
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-glitch);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .glitch::before {
+      animation: glitch-1 0.3s ease-in-out infinite;
+      color: #1be7d7;
+      z-index: -1;
+      text-shadow: -2px 0 #ff00ff;
+    }
+
+    .glitch::after {
+      animation: glitch-2 0.3s ease-in-out infinite;
+      color: #18c2b5;
+      z-index: -2;
+      text-shadow: 2px 0 #00ffff;
+    }
+
+    @keyframes glitch-1 {
+      0% { clip-path: rect(0, 900px, 0, 0); }
+      100% { clip-path: rect(0, 0, 900px, 0); }
+    }
+
+    @keyframes glitch-2 {
+      0% { clip-path: rect(0, 0, 900px, 900px); }
+      100% { clip-path: rect(0, 900px, 0, 900px); }
+    }
+
+    /* SLIDE IN ANIMATION FOR NAVBAR */
+    @keyframes slideInNav {
+      from {
+        left: -100%;
+        opacity: 0;
+      }
+      to {
+        left: 0;
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOutNav {
+      from {
+        left: 0;
+        opacity: 1;
+      }
+      to {
+        left: -100%;
+        opacity: 0;
+      }
+    }
+
+    /* OVERLAY BACKDROP */
+    .navbar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 998;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .navbar-overlay.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .nav-contact {
+        display: none;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .navbar {
+        position: fixed;
+        top: 95px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 95px);
+        background: rgba(255, 255, 255, 0.98);
+        flex-direction: column;
+        padding: 30px 0;
+        gap: 15px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        backdrop-filter: blur(10px);
+        overflow-y: auto;
+        z-index: 999;
+      }
+
+      .navbar a {
+        padding: 15px 30px;
+        font-size: 16px;
+        display: block;
+        transition: all 0.3s ease;
+      }
+
+      .navbar a:hover {
+        background: rgba(24, 194, 181, 0.1);
+        padding-left: 40px;
+      }
+
+      .navbar.active {
+        left: 0;
+        animation: slideInNav 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      .navbar.closing {
+        animation: slideOutNav 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      .menu-btn {
+        display: flex;
+        z-index: 1000;
+      }
+
+      .nav-btn {
+        display: none;
+      }
+
+      .nav-contact {
+        display: none;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .error-container {
+        padding: 20px;
+      }
+
+      .error-content {
+        padding: 30px 20px;
+        max-width: 100%;
+      }
+
+      .error-code {
+        font-size: clamp(3.5rem, 12vw, 5rem);
+        margin-bottom: 20px;
+      }
+
+      .error-icon {
+        font-size: 60px;
+        margin-bottom: 20px;
+      }
+
+      .error-title {
+        font-size: clamp(1.5rem, 5vw, 2rem);
+        margin-bottom: 14px;
+      }
+
+      .error-description {
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 35px;
+      }
+
+      .error-buttons {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 35px;
+      }
+
+      .error-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 14px 28px;
+        font-size: 14px;
+        min-height: 48px;
+      }
+
+      .orb-1 {
+        width: 250px;
+        height: 250px;
+        top: -80px;
+        right: -80px;
+      }
+
+      .orb-2 {
+        width: 200px;
+        height: 200px;
+        bottom: -60px;
+        left: -60px;
+      }
+
+      .nav-container {
+        height: 75px;
+        gap: 10px;
+      }
+
+      .logo img {
+        width: 100px;
+      }
+
+      .navbar {
+        top: 75px;
+        height: calc(100vh - 75px);
+      }
+
+      .menu-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+        border-radius: 12px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .error-content {
+        padding: 25px 15px;
+      }
+
+      .error-code {
+        font-size: clamp(2.5rem, 10vw, 3.5rem);
+        margin-bottom: 15px;
+      }
+
+      .error-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+      }
+
+      .error-title {
+        font-size: clamp(1.3rem, 4vw, 1.8rem);
+        margin-bottom: 12px;
+      }
+
+      .error-description {
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 30px;
+      }
+
+      .error-buttons {
+        gap: 10px;
+        margin-top: 30px;
+      }
+
+      .error-btn {
+        padding: 12px 24px;
+        font-size: 13px;
+        min-height: 44px;
+        border-radius: 50px;
+      }
+
+      .error-btn i {
+        display: none;
+      }
+
+      .orb-1 {
+        width: 180px;
+        height: 180px;
+        top: -60px;
+        right: -60px;
+      }
+
+      .orb-2 {
+        width: 150px;
+        height: 150px;
+        bottom: -40px;
+        left: -40px;
+      }
+
+      .nav-container {
+        height: 70px;
+        padding: 0 12px;
+        gap: 8px;
+      }
+
+      .logo img {
+        width: 80px;
+      }
+
+      .navbar {
+        gap: 10px;
+        padding: 20px 0;
+        top: 70px;
+        height: calc(100vh - 70px);
+      }
+
+      .navbar a {
+        padding: 12px 20px;
+        font-size: 14px;
+      }
+
+      .menu-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 16px;
+        border-radius: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .error-container {
+        min-height: 100vh;
+        padding: 10px;
+      }
+
+      .error-content {
+        padding: 20px 12px;
+      }
+
+      .error-code {
+        font-size: clamp(2rem, 9vw, 2.8rem);
+        margin-bottom: 12px;
+      }
+
+      .error-icon {
+        font-size: 40px;
+        margin-bottom: 12px;
+      }
+
+      .error-title {
+        font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+        margin-bottom: 10px;
+      }
+
+      .error-description {
+        font-size: 13px;
+        margin-bottom: 25px;
+      }
+
+      .error-buttons {
+        gap: 8px;
+        margin-top: 25px;
+      }
+
+      .error-btn {
+        padding: 11px 20px;
+        font-size: 12px;
+        min-height: 40px;
+      }
+
+      .nav-container {
+        height: 65px;
+        gap: 8px;
+        padding: 0 10px;
+      }
+
+      .logo img {
+        width: 70px;
+      }
+
+      .navbar {
+        gap: 0;
+        padding: 15px 0;
+        top: 65px;
+        height: calc(100vh - 65px);
+      }
+
+      .navbar a {
+        padding: 10px 15px;
+        font-size: 13px;
+      }
+
+      .menu-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+        border-radius: 8px;
+      }
+
+      .menu-btn i {
+        font-size: 14px;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<header class="header" id="header">
+
+  <div class="container nav-container">
+
+    <a href="index .html" class="logo">
+      <img src="logo.webp" alt="PharmaCare Logo" class="logo-img">
+    </a>
+
+    <nav class="navbar" id="navbar">
+      <a href="index .html">Home</a>
+      <a href="index .html#services">Services</a>
+      <a href="index .html#about">About</a>
+      <a href="index .html#contact">Contact</a>
+    </nav>
+
+    <div class="nav-right">
+      <div class="nav-contact">
+        <i class="fa-solid fa-phone-volume"></i>
+        <div>
+          <span>Emergency</span>
+          <h4>+1 234 567 890</h4>
+        </div>
+      </div>
+      <a href="index .html" class="nav-btn">Back Home</a>
+    </div>
+
+    <!-- HAMBURGER MENU BUTTON -->
+    <button class="menu-btn" id="menuBtn">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+  </div>
+
+</header>
+
+<!-- 404 ERROR SECTION -->
+<section class="error-container">
+
+  <!-- BACKGROUND ORBS -->
+  <div class="error-bg-orb orb-1"></div>
+  <div class="error-bg-orb orb-2"></div>
+
+  <!-- ERROR CONTENT -->
+  <div class="error-content">
+
+    <!-- ERROR ICON -->
+    <div class="error-icon">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+
+    <!-- ERROR CODE WITH GLITCH -->
+    <div class="error-code" data-glitch="404">
+      <span class="glitch" data-glitch="404">404</span>
+    </div>
+
+    <!-- ERROR TITLE -->
+    <h1 class="error-title">Page Not Found</h1>
+
+    <!-- ERROR DESCRIPTION -->
+    <p class="error-description">
+      We couldn't find the page you're looking for. It might have been moved or deleted. 
+      Let's get you back on track with our pharmaceutical services.
+    </p>
+
+    <!-- ERROR BUTTONS -->
+    <div class="error-buttons">
+      <a href="index .html" class="error-btn error-btn-primary">
+        <i class="fa-solid fa-arrow-left"></i>
+        Return Home
+      </a>
+      <a href="index .html#contact" class="error-btn error-btn-secondary">
+        <i class="fa-solid fa-envelope"></i>
+        Contact Support
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+  // =========================
+  // HAMBURGER MENU TOGGLE
+  // =========================
+
+  const menuBtn = document.getElementById("menuBtn");
+  const navbar = document.getElementById("navbar");
+
+  if (menuBtn && navbar) {
+    // Toggle menu on button click
+    menuBtn.addEventListener("click", () => {
+      navbar.classList.toggle("active");
+      menuBtn.classList.toggle("active");
+    });
+
+    // Close menu when a link is clicked
+    document.querySelectorAll(".navbar a").forEach(link => {
+      link.addEventListener("click", () => {
+        navbar.classList.remove("active");
+        menuBtn.classList.remove("active");
+      });
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".navbar") && !e.target.closest(".menu-btn")) {
+        navbar.classList.remove("active");
+        menuBtn.classList.remove("active");
+      }
+    });
+
+    // Close menu on window resize if screen is large
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 992) {
+        navbar.classList.remove("active");
+        menuBtn.classList.remove("active");
+      }
+    });
+  }
+
+  // Add a quick redirect option after 10 seconds
+  setTimeout(() => {
+    console.log("User can now redirect to home");
+  }, 10000);
+</script>
+
+</body>
+
+</html>
